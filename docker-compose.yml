@@ -1,0 +1,46 @@
+
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.4
+    container_name: cse722-keycloak
+    restart: unless-stopped
+
+    command:
+      - start
+      - --https-certificate-file=/opt/keycloak/conf/idp-tls.crt
+      - --https-certificate-key-file=/opt/keycloak/conf/idp-tls.key
+      - --hostname=https://idp.example.com
+      - --http-enabled=false
+
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+
+    expose:
+      - "8443"
+
+    volumes:
+      - ./tls/idp/idp-tls.crt:/opt/keycloak/conf/idp-tls.crt:ro
+      - ./tls/idp/idp-tls.key:/opt/keycloak/conf/idp-tls.key:ro
+      - keycloak_data:/opt/keycloak/data
+
+  caddy:
+    image: caddy:2
+    container_name: cse722-caddy
+    restart: unless-stopped
+
+    ports:
+      - "443:443"
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./tls/idp/idp-tls.crt:/certs/idp-tls.crt:ro
+      - ./tls/idp/idp-tls.key:/certs/idp-tls.key:ro
+      - ./tls/sp/sp-tls.crt:/certs/sp-tls.crt:ro
+      - ./tls/sp/sp-tls.key:/certs/sp-tls.key:ro
+
+volumes:
+  keycloak_data:

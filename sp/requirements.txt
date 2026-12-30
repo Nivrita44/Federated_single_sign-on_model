@@ -1,0 +1,7 @@
+
+Flask
+python3-saml
+xmlsec
+lxml
+requests
+python-dotenv

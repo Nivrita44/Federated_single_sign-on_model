@@ -1,0 +1,23 @@
+@"
+# Private cryptographic keys
+*.key
+*.pem
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary files
+*.log
+.DS_Store
+"@ | Set-Content -Encoding utf8 .gitignore
+
+# SP SAML configuration contains private key
+sp/saml/settings.json

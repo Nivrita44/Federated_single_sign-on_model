@@ -1,0 +1,20 @@
+
+{
+    auto_https off
+}
+
+idp.example.com {
+    tls /certs/idp-tls.crt /certs/idp-tls.key
+
+    reverse_proxy https://keycloak:8443 {
+        transport http {
+            tls_insecure_skip_verify
+        }
+    }
+
+
+sp.example.com {
+    tls /certs/sp-tls.crt /certs/sp-tls.key
+
+    reverse_proxy host.docker.internal:5000
+}

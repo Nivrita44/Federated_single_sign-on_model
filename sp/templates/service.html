@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ service_name }} - CSE722</title>
+</head>
+<body>
+    <h1>{{ service_name }}</h1>
+
+    <h2>Authentication Successful!</h2>
+
+    <p><strong>Name ID:</strong> {{ user.name_id }}</p>
+
+    <h3>User Attributes</h3>
+
+    {% for key, values in user.attributes.items() %}
+        <p><strong>{{ key }}:</strong> {{ values }}</p>
+    {% endfor %}
+
+    <hr>
+
+    <a href="/service1">Service 1</a> |
+    <a href="/service2">Service 2</a> |
+    <a href="/logout">Logout</a>
+</body>
+</html>
