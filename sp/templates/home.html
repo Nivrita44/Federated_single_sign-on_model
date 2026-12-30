@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE722 | Federated Identity Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f5f7fa;
+            color: #243247;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            min-height: 66px;
+            background: #fff;
+            border-bottom: 1px solid #dfe5ed;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            color: #183b65;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .brand small {
+            display: block;
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: 1.1px;
+            color: #718096;
+        }
+
+        .nav-label {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .main {
+            width: 84%;
+            max-width: 1100px;
+            margin: auto;
+            padding: 35px 0;
+            flex: 1;
+        }
+
+        .hero {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: #245b91;
+            background: #eaf2fb;
+            border: 1px solid #d5e4f4;
+            padding: 5px 11px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #183b65;
+            font-size: 39px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            font-weight: 650;
+            margin-bottom: 13px;
+        }
+
+        .description {
+            max-width: 660px;
+            color: #596a80;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 21px;
+        }
+
+        .login-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #245b91;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            border: 1px solid #245b91;
+            transition: background 0.2s;
+        }
+
+        .login-button:hover {
+            background: #183f6b;
+        }
+
+        .login-button span {
+            font-size: 18px;
+        }
+
+        .security-note {
+            margin-top: 12px;
+            color: #718096;
+            font-size: 12px;
+        }
+
+        /* Authentication warning */
+        .login-notice {
+            max-width: 760px;
+            margin-bottom: 20px;
+            padding: 13px 16px;
+            background: #fff4f2;
+            border: 1px solid #e9b5ac;
+            border-left: 4px solid #c65343;
+            border-radius: 5px;
+            color: #873b31;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .login-notice strong {
+            display: block;
+            margin-bottom: 2px;
+            font-size: 14px;
+        }
+
+        .services {
+            margin-top: 42px;
+            border-top: 1px solid #dfe5ed;
+            padding-top: 22px;
+        }
+
+        .services-heading {
+            color: #183b65;
+            font-size: 17px;
+            font-weight: 650;
+            margin-bottom: 15px;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .service {
+            display: block;
+            text-decoration: none;
+            background: white;
+            border: 1px solid #dfe5ed;
+            border-radius: 6px;
+            padding: 19px 21px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .service:hover {
+            border-color: #3678b8;
+            box-shadow: 0 4px 14px rgba(36, 91, 145, 0.08);
+        }
+
+        .service-number {
+            color: #3678b8;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 9px;
+            letter-spacing: 1px;
+        }
+
+        .service h3 {
+            color: #244b73;
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .service p {
+            color: #68778b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .service-link {
+            color: #245b91;
+            font-size: 12px;
+            font-weight: 600;
+            margin-top: 12px;
+        }
+
+        .footer {
+            min-height: 55px;
+            border-top: 1px solid #dfe5ed;
+            padding: 16px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #718096;
+            font-size: 12px;
+            background: white;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .main {
+                width: 90%;
+                padding: 30px 0;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            .service-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services {
+                margin-top: 35px;
+            }
+
+            .footer {
+                flex-direction: column;
+                gap: 7px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="brand">
+            CSE722
+            <small>FEDERATED IDENTITY PORTAL</small>
+        </div>
+
+        <div class="nav-label">
+            Secure Single Sign-On
+        </div>
+    </header>
+
+    <main class="main">
+
+        {% if login_required %}
+        <div class="login-notice">
+            <strong>Authentication Required</strong>
+            Please sign in with Keycloak before accessing
+            {{ requested_service or "this protected service" }}.
+        </div>
+        {% endif %}
+
+        <section class="hero">
+
+            <div class="eyebrow">
+                SAML 2.0 FEDERATED AUTHENTICATION
+            </div>
+
+            <h1>
+                Welcome to the<br>
+                CSE722 Identity Portal
+            </h1>
+
+            <p class="description">
+                Access the protected services through a secure,
+                centralized authentication system. Sign in once
+                through the Identity Provider to access both
+                federated services without repeated login.
+            </p>
+
+            <a href="/login" class="login-button">
+                Sign in with Keycloak
+                <span>→</span>
+            </a>
+
+            <p class="security-note">
+                Your authentication is securely managed by the
+                CSE722 Identity Provider.
+            </p>
+
+        </section>
+
+        <section class="services">
+
+            <h2 class="services-heading">
+                Available Services
+            </h2>
+
+            <div class="service-grid">
+
+                <a href="/service1" class="service">
+                    <div class="service-number">SERVICE 01</div>
+                    <h3>Service 1</h3>
+                    <p>
+                        Access the first protected service using
+                        your federated identity.
+                    </p>
+                    <div class="service-link">
+                        Access Service 1 →
+                    </div>
+                </a>
+
+                <a href="/service2" class="service">
+                    <div class="service-number">SERVICE 02</div>
+                    <h3>Service 2</h3>
+                    <p>
+                        Access the second protected service through
+                        the same authenticated SSO session.
+                    </p>
+                    <div class="service-link">
+                        Access Service 2 →
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <span>CSE722 · Applied Cryptography</span>
+        <span>SAML 2.0 Federated Single Sign-On</span>
+    </footer>
+
+</body>
+</html>

@@ -53,18 +53,21 @@ def home():
     if session.get("user"):
         return redirect(url_for("service1"))
 
-    return """
-    <h1>CSE722 SAML Service Provider</h1>
-    <p>Please log in to access the protected services.</p>
-    <a href="/login">Login with Keycloak</a>
-    """
+    requested_service = {
+        "service1": "Service 1",
+        "service2": "Service 2"
+    }.get(session.get("next_service"))
 
-
+    return render_template(
+        "home.html",
+        login_required=request.args.get("login_required") == "1",
+        requested_service=requested_service
+    )
 @app.route("/login")
 def login():
     auth = init_saml_auth(request)
-    return redirect(auth.login())
 
+    return redirect(auth.login())
 
 @app.route("/acs", methods=["POST"])
 def acs():
@@ -123,35 +126,41 @@ def acs():
         "session_index": auth.get_session_index(),
         "name_id_format": auth.get_nameid_format()
     }
+    next_service = session.pop("next_service", "service1")
 
-    print("SAML authentication successful.")
-    print("Authenticated NameID:", auth.get_nameid())
+    if next_service not in ["service1", "service2"]:
+     next_service = "service1"
 
-    return redirect(url_for("service1"))
+    return redirect(url_for(next_service))
+
 @app.route("/service1")
 def service1():
-    if not session.get("user"):
-        return redirect(url_for("login"))
+    user = session.get("user")
+
+    if not user:
+        session["next_service"] = "service1"
+        return redirect(url_for("home", login_required=1))
 
     return render_template(
         "service.html",
         service_name="Service 1",
-        user=session["user"]
+        user=user
     )
 
 
 @app.route("/service2")
 def service2():
-    if not session.get("user"):
-        return redirect(url_for("login"))
+    user = session.get("user")
+
+    if not user:
+        session["next_service"] = "service2"
+        return redirect(url_for("home", login_required=1))
 
     return render_template(
         "service.html",
         service_name="Service 2",
-        user=session["user"]
+        user=user
     )
-
-
 @app.route("/metadata")
 def metadata():
     try:
